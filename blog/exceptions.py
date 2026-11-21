@@ -6,3 +6,9 @@ class InvalidArgumentException(AppException):
 
 class UserNotFoundException(AppException):
     pass
+
+class ArgumentException(AppException):
+    pass
+
+class CommandException(AppException):
+    pass

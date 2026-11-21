@@ -1,13 +1,13 @@
 import sqlite3
 
 from blog.exceptions import UserNotFoundException
-from blog.repositories.users.interface import UserRepository
+from blog.repositories.users.interface import UsersRepository
 from blog.user import User
 from blog.uuid import UUID
 from blog.person.name import Name
 
 
-class SqliteUsersRepository(UserRepository):
+class SqliteUsersRepository(UsersRepository):
     def __init__(self, connection: sqlite3.Connection) -> None:
         self._connection = connection
 

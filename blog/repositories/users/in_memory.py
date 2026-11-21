@@ -1,10 +1,10 @@
 from blog.exceptions import UserNotFoundException
-from blog.repositories.users.interface import UserRepository
+from blog.repositories.users.interface import UsersRepository
 from blog.uuid import UUID
 from blog.user import User
 
 
-class InMemoryUsersRepository(UserRepository):
+class InMemoryUsersRepository(UsersRepository):
     def __init__(self) -> None:
         self._users: dict[UUID, User] = {}
 
