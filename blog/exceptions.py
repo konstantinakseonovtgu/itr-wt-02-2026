@@ -12,3 +12,6 @@ class ArgumentException(AppException):
 
 class CommandException(AppException):
     pass
+
+class HttpException(AppException):
+    pass
