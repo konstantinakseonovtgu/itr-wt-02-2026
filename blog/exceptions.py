@@ -15,3 +15,6 @@ class CommandException(AppException):
 
 class HttpException(AppException):
     pass
+
+class NotFoundException(AppException):
+    pass
