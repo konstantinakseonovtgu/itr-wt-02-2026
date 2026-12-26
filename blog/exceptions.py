@@ -18,3 +18,9 @@ class HttpException(AppException):
 
 class NotFoundException(AppException):
     pass
+
+class AuthException(AppException):
+    pass
+
+class AuthTokenRepositoryException(AppException):
+    pass

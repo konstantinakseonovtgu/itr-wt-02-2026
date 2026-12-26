@@ -4,7 +4,6 @@ from blog.commands.arguments import Arguments
 from blog.exceptions import UserNotFoundException, CommandException
 from blog.repositories.users.interface import UsersRepository
 from blog.user import User
-from blog.uuid import UUID
 from blog.person.name import Name
 
 class CreateUserCommand:
@@ -21,9 +20,9 @@ class CreateUserCommand:
             self._logger.warning("User already exists: %s", username)
             raise CommandException(f"User already exists: {username}")
 
-        user = User(
-            UUID.random(),
+        user = User.create_from(
             username,
+            arguments.get("password"),
             Name(arguments.get("first_name"), arguments.get("last_name"))
         )
         self._users_repository.save(user)

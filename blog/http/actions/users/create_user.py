@@ -5,7 +5,6 @@ from blog.http.response import ErrorResponse, Response, SuccessfulResponse
 from blog.person.name import Name
 from blog.repositories.users.interface import UsersRepository
 from blog.user import User
-from blog.uuid import UUID
 
 
 class CreateUser(Action):
@@ -14,9 +13,9 @@ class CreateUser(Action):
 
     def handle(self, request: Request) -> Response:
         try:
-            user = User(
-                UUID.random(),
+            user = User.create_from(
                 request.json_body_field("username"),
+                request.json_body_field("password"),
                 Name(request.json_body_field("first_name"), request.json_body_field("last_name")),
             )
         except HttpException as error:
